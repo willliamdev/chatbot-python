@@ -1,4 +1,4 @@
-# NovaTech Chatbot
+# Chatbot Python
 
 Chatbot de e-commerce desenvolvido para a disciplina **Desenvolvimento de ChatBot**.  
 Stack: Python + Flask + spaCy + LeIA.
@@ -137,13 +137,3 @@ Disponíveis em `GET /kpis` e no painel admin da interface:
 | `satisfacao` | % de feedbacks positivos |
 
 ---
-
-## .gitignore recomendado
-
-```gitignore
-.venv/
-__pycache__/
-*.pyc
-*.log
-.mise.toml
-```
