@@ -1,0 +1,17 @@
+{
+  "user_001": {
+    "user_id": "user_001",
+    "nome": "Ana",
+    "historico_categorias": ["eletronicos", "games", "hardware"]
+  },
+  "user_002": {
+    "user_id": "user_002",
+    "nome": "Bruno",
+    "historico_categorias": ["moda", "calcados", "acessorios"]
+  },
+  "user_003": {
+    "user_id": "user_003",
+    "nome": "Carla",
+    "historico_categorias": ["livros", "papelaria", "jogos de tabuleiro"]
+  }
+}

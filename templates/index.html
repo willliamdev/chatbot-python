@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8BitSolutions — Painel do Chatbot</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --sans: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+body {
+  font-family: var(--sans);
+  background: #f5f4f1;
+  color: #1a1a1a;
+  min-height: 100vh;
+  padding: 24px 16px 40px;
+}
+
+.wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── HEADER admin ── */
+.hd {
+  font-family: var(--mono);
+  background: #1a1a1a;
+  color: #e8e6df;
+  border-radius: var(--radius-lg);
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hd-logo { display: flex; align-items: center; gap: 10px; }
+
+.hd-mark {
+  width: 30px; height: 30px; background: #fff;
+  border-radius: 7px; display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+.hd-name { font-family: var(--sans); font-size: 14px; font-weight: 500; color: #fff; }
+
+.hd-env {
+  font-family: var(--mono); font-size: 10px; color: #888;
+  background: #2a2a2a; border: 0.5px solid #3a3a3a;
+  padding: 2px 8px; border-radius: 4px; letter-spacing: 0.5px; margin-left: 6px;
+}
+
+.hd-nlp {
+  font-family: var(--mono); font-size: 9px; color: #555;
+  margin-left: 2px;
+}
+
+.hd-kpis { display: flex; align-items: center; gap: 20px; }
+.hd-kpi  { text-align: right; }
+.hd-kpi-val   { font-size: 15px; font-weight: 500; color: #fff; line-height: 1; }
+.hd-kpi-label { font-size: 9px; color: #666; text-transform: lowercase; letter-spacing: 0.8px; margin-top: 3px; }
+.hd-div { width: 0.5px; height: 26px; background: #333; }
+
+/* ── LEGEND ── */
+.legend { display: flex; gap: 20px; padding: 2px 4px; }
+.leg-item { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #888; }
+.leg-line { width: 18px; height: 1.5px; border-radius: 1px; }
+.leg-line.user  { background: #bbb; }
+.leg-line.admin { background: #555; }
+.leg-mono { font-family: var(--mono); }
+
+/* ── BODY GRID ── */
+.body-grid {
+  display: grid;
+  grid-template-columns: 1fr 250px;
+  gap: 14px;
+  align-items: start;
+}
+
+/* ── CHAT WINDOW user ── */
+.chat-win {
+  background: #fff;
+  border: 0.5px solid #ddd;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-top {
+  background: #fff; border-bottom: 0.5px solid #eee;
+  padding: 12px 16px; display: flex; align-items: center; gap: 10px;
+}
+
+.bot-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #22c55e; flex-shrink: 0;
+  animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+
+.chat-top-name { font-size: 13px; font-weight: 500; }
+.chat-top-sub  { font-size: 11px; color: #22c55e; font-weight: 500; margin-left: auto; }
+.chat-top-sub.anonymous { color: #f59e0b; }
+
+/* messages */
+.msgs {
+  padding: 16px; display: flex; flex-direction: column; gap: 10px;
+  min-height: 380px; max-height: 420px;
+  overflow-y: auto; scroll-behavior: smooth;
+}
+
+.msgs::-webkit-scrollbar { width: 3px; }
+.msgs::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+
+.msg-row { display: flex; }
+.msg-row.u { justify-content: flex-end; }
+.msg-row.b { justify-content: flex-start; }
+
+.bubble {
+  font-family: var(--sans); font-size: 13.5px;
+  line-height: 1.55; padding: 9px 13px; max-width: 74%;
+  animation: fadeUp .2s ease-out;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(6px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.bubble.u {
+  background: #f0eeea; border: 0.5px solid #e0ddd8;
+  border-radius: 12px 12px 3px 12px;
+}
+
+.bubble.b {
+  background: #fff; border: 0.5px solid #e8e8e8;
+  border-radius: 12px 12px 12px 3px;
+}
+
+.bubble.transbordo { background: #fff5f5; border-color: #fecaca; }
+
+/* inline cards */
+.pedido-card, .rec-card {
+  margin-top: 8px; padding: 9px 11px;
+  background: #fafaf8; border: 0.5px solid #e8e8e4;
+  border-radius: 8px; font-size: 12px; color: #666; line-height: 1.75;
+}
+
+.rec-produto { font-size: 13px; font-weight: 500; color: #1a1a1a; margin-bottom: 2px; }
+
+.cupom-badge {
+  display: inline-block; margin-top: 6px; padding: 3px 10px;
+  border: 0.5px solid #ccc; border-radius: 4px;
+  font-size: 12px; color: #555; cursor: pointer; transition: background .15s;
+}
+.cupom-badge:hover { background: #f0eeea; }
+
+/* feedback & retry inline buttons */
+.inline-btns {
+  display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;
+}
+
+.inline-btn {
+  padding: 6px 14px; font-size: 12px; font-family: var(--sans);
+  border: 0.5px solid #ddd; border-radius: 20px;
+  background: #fff; color: #555; cursor: pointer; transition: all .15s;
+}
+
+.inline-btn:hover { background: #f0eeea; border-color: #bbb; color: #1a1a1a; }
+.inline-btn.yes { border-color: #86efac; color: #15803d; }
+.inline-btn.yes:hover { background: #f0fdf4; }
+.inline-btn.no  { border-color: #fca5a5; color: #b91c1c; }
+.inline-btn.no:hover  { background: #fff5f5; }
+
+.msg-time { font-size: 10px; color: #bbb; margin-top: 3px; padding: 0 3px; }
+.msg-time.r { text-align: right; }
+
+/* typing */
+.typing-row {
+  display: flex; padding: 6px 0 4px 2px;
+  opacity: 0; transition: opacity .2s; pointer-events: none;
+}
+.typing-row.on { opacity: 1; }
+
+.typing-dots {
+  display: flex; gap: 4px; padding: 9px 13px;
+  background: #fff; border: 0.5px solid #e8e8e8;
+  border-radius: 12px 12px 12px 3px;
+}
+.typing-dots span {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #ccc; animation: dot 1.2s infinite;
+}
+.typing-dots span:nth-child(2) { animation-delay: .2s; }
+.typing-dots span:nth-child(3) { animation-delay: .4s; }
+
+@keyframes dot {
+  0%,60%,100% { opacity:.3; transform:translateY(0); }
+  30% { opacity:1; transform:translateY(-4px); }
+}
+
+/* input */
+.input-row {
+  display: flex; gap: 8px; padding: 11px 14px;
+  border-top: 0.5px solid #eee; background: #fff;
+}
+
+.chat-input {
+  flex: 1; padding: 9px 13px; font-size: 13px;
+  font-family: var(--sans); background: #f5f4f1;
+  border: 0.5px solid #ddd; border-radius: 8px;
+  outline: none; color: #1a1a1a; transition: border-color .15s;
+}
+.chat-input:focus { border-color: #aaa; }
+.chat-input::placeholder { color: #bbb; }
+
+.send-btn {
+  padding: 9px 18px; font-size: 13px; font-family: var(--sans);
+  font-weight: 500; background: #1a1a1a; color: #fff;
+  border: none; border-radius: 8px; cursor: pointer; transition: opacity .15s;
+}
+.send-btn:hover  { opacity: .8; }
+.send-btn:active { transform: scale(.97); }
+
+/* ── SIDEBAR admin ── */
+.sidebar { display: flex; flex-direction: column; gap: 12px; }
+
+.sc {
+  font-family: var(--mono); background: #1a1a1a; color: #aaa;
+  border-radius: var(--radius-md); padding: 13px 14px;
+}
+
+.sc-title {
+  font-size: 9px; text-transform: lowercase; letter-spacing: 1px;
+  color: #555; margin-bottom: 11px;
+}
+
+.quick-btn {
+  width: 100%; text-align: left; padding: 7px 9px;
+  font-size: 11px; font-family: var(--mono);
+  background: transparent; border: 0.5px solid #2a2a2a;
+  border-radius: 5px; color: #888; cursor: pointer;
+  display: flex; align-items: center; gap: 8px; margin-bottom: 5px;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.quick-btn:last-child { margin-bottom: 0; }
+.quick-btn:hover { background: #222; border-color: #444; color: #ccc; }
+
+.q-icon {
+  width: 20px; height: 20px; background: #222; border: 0.5px solid #333;
+  border-radius: 4px; display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0; font-size: 11px;
+}
+
+/* user list */
+.user-list { list-style: none; }
+
+.user-item {
+  padding: 7px 0; border-bottom: 0.5px solid #222;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.user-item:last-child { border-bottom: none; }
+
+.user-item-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+
+.user-id { font-size: 11px; color: #aaa; }
+
+.cat-tag {
+  display: inline-block; background: #222; border: 0.5px solid #2e2e2e;
+  border-radius: 3px; padding: 1px 5px; margin: 1px 2px 1px 0;
+  font-size: 9px; color: #666;
+}
+
+.cat-tag.last { border-color: #3a3a3a; color: #888; }
+
+/* intent list */
+.intent-list { list-style: none; }
+.intent-list li {
+  font-size: 11px; color: #666; padding: 5px 0;
+  border-bottom: 0.5px solid #222;
+  display: flex; gap: 7px; align-items: flex-start; line-height: 1.5;
+}
+.intent-list li:last-child { border-bottom: none; }
+.i-tag {
+  font-size: 9px; color: #555; background: #222;
+  border: 0.5px solid #333; padding: 1px 5px; border-radius: 3px;
+  white-space: nowrap; flex-shrink: 0; margin-top: 1px;
+}
+
+/* ── FOOTER admin ── */
+.footer {
+  font-family: var(--mono);
+  display: flex; justify-content: space-between;
+  padding: 10px 4px 0; border-top: 0.5px solid #ddd;
+}
+.footer span { font-size: 10px; color: #aaa; }
+
+@media (max-width: 680px) {
+  body { padding: 12px 10px 32px; }
+  .hd { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .hd-kpis { width: 100%; justify-content: space-between; }
+  .body-grid { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .msgs { min-height: 55vh; max-height: 55vh; }
+  .footer { flex-direction: column; gap: 4px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <header class="hd">
+    <div class="hd-logo">
+      <div class="hd-mark">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="1" y="1" width="6" height="6" rx="1.5" fill="#1a1a1a"/>
+          <rect x="9" y="1" width="6" height="6" rx="1.5" fill="#1a1a1a" opacity=".4"/>
+          <rect x="1" y="9" width="6" height="6" rx="1.5" fill="#1a1a1a" opacity=".4"/>
+          <rect x="9" y="9" width="6" height="6" rx="1.5" fill="#1a1a1a"/>
+        </svg>
+      </div>
+      <span class="hd-name">8BitSolutions</span>
+      <span class="hd-env">admin · live</span>
+      <span class="hd-nlp" id="nlp-engine">···</span>
+    </div>
+    <div class="hd-kpis">
+      <div class="hd-kpi">
+        <div class="hd-kpi-val" id="kpi-resolucao">—</div>
+        <div class="hd-kpi-label">resolucao</div>
+      </div>
+      <div class="hd-div"></div>
+      <div class="hd-kpi">
+        <div class="hd-kpi-val" id="kpi-transbordo">0</div>
+        <div class="hd-kpi-label">transbordo</div>
+      </div>
+      <div class="hd-div"></div>
+      <div class="hd-kpi">
+        <div class="hd-kpi-val" id="kpi-acuracia">—</div>
+        <div class="hd-kpi-label">acuracia_rec</div>
+      </div>
+      <div class="hd-div"></div>
+      <div class="hd-kpi">
+        <div class="hd-kpi-val" id="kpi-satisfacao">—</div>
+        <div class="hd-kpi-label">satisfacao</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="legend">
+    <div class="leg-item">
+      <div class="leg-line user"></div>
+      <span>DM Sans — visão do usuário final</span>
+    </div>
+    <div class="leg-item">
+      <div class="leg-line admin"></div>
+      <span class="leg-mono">DM Mono — visão do admin</span>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+    <div class="chat-win">
+      <div class="chat-top">
+        <div class="bot-dot"></div>
+        <span class="chat-top-name">Assistente 8BitSolutions</span>
+        <span class="chat-top-sub anonymous" id="chat-user-indicator">Identifique-se na barra lateral</span>
+      </div>
+
+      <div class="msgs" id="msgs">
+        <div class="typing-row" id="typing">
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <input
+          class="chat-input" id="msg-input" type="text"
+          placeholder="Digite sua mensagem..." autocomplete="off"
+          onkeydown="if(event.key==='Enter') enviar()"
+        >
+        <button class="send-btn" onclick="enviar()">Enviar</button>
+      </div>
+    </div>
+
+    <div class="sidebar">
+
+      <div class="sc">
+        <div class="sc-title">// simular cliente (Totem/Loja)</div>
+        <select id="user-selector" onchange="definirUsuario(this.value)"
+          style="width:100%; padding:9px 11px; font-size:11px; font-family:var(--mono);
+                 background:#222; border:0.5px solid #3a3a3a; border-radius:5px;
+                 color:#fff; cursor:pointer; outline:none;">
+          <option value="">— Selecionar Usuário —</option>
+        </select>
+        <div id="user-ativo" style="font-size:10px; color:#666; margin-top:8px;">
+          Nenhum usuário ativo na sessão.
+        </div>
+      </div>
+
+      <div class="sc">
+        <div class="sc-title">// atalhos de simulação</div>
+        <button class="quick-btn" onclick="usar('Olá, preciso de ajuda')">
+          <div class="q-icon">👋</div>iniciar_conversa()
+        </button>
+        <button class="quick-btn" onclick="usar('Quero rastrear meu pedido')">
+          <div class="q-icon">📦</div>rastrear_pedido()
+        </button>
+        <button class="quick-btn" onclick="usar('Quero ver recomendações')">
+          <div class="q-icon">🛍️</div>ver_recomendacoes()
+        </button>
+        <button class="quick-btn" onclick="usar('Preciso falar com suporte')">
+          <div class="q-icon">🙋</div>suporte_humano()
+        </button>
+      </div>
+
+      <div class="sc">
+        <div class="sc-title">// intencoes mapeadas</div>
+        <ul class="intent-list">
+          <li><span class="i-tag">pedido</span>rastrear, status, consultar, envio</li>
+          <li><span class="i-tag">rec</span>recomendar, oferta, cupom, comprar</li>
+          <li><span class="i-tag">sup</span>suporte, reclamacao, cancelar</li>
+          <li><span class="i-tag">bye</span>tchau, obrigado, encerrar</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>8BitSolutions.local · chatbot_ecommerce v2.0</span>
+    <span>disciplina: desenvolvimento_de_chatbot · 2026</span>
+  </footer>
+
+</div>
+
+<script>
+  // Gera uma sessão única inicial
+  let SESSION_ID = 'sess_' + Math.random().toString(36).slice(2, 10);
+  let USER_ID_ATIVO = null;
+
+  function hora() {
+    const d = new Date();
+    return d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+  }
+
+  const msgsEl   = () => document.getElementById('msgs');
+  const typingEl = () => document.getElementById('typing');
+
+  function scroll() { const m = msgsEl(); m.scrollTop = m.scrollHeight; }
+
+  function setTyping(on) {
+    typingEl().classList.toggle('on', on);
+    scroll();
+  }
+
+  function appendMsg(el) {
+    msgsEl().insertBefore(el, typingEl());
+    scroll();
+  }
+
+  function addText(texto, lado, extraClass) {
+    const row = document.createElement('div');
+    row.className = 'msg-row ' + lado;
+    const cls = lado === 'u' ? 'u' : 'b' + (extraClass ? ' ' + extraClass : '');
+    const html = texto
+      .replace(/\n/g, '<br>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    row.innerHTML = `
+      <div>
+        <div class="bubble ${cls}">${html}</div>
+        <div class="msg-time ${lado === 'u' ? 'r' : ''}">${hora()}</div>
+      </div>`;
+    appendMsg(row);
+  }
+
+  function addPedido(conteudo) {
+    const row = document.createElement('div');
+    row.className = 'msg-row b';
+    const detalhes = conteudo.detalhes.map(d => `<div>${d}</div>`).join('');
+    row.innerHTML = `
+      <div>
+        <div class="bubble b">
+          ${conteudo.mensagem}
+          <div class="pedido-card">${detalhes}</div>
+        </div>
+        <div class="msg-time">${hora()}</div>
+      </div>`;
+    appendMsg(row);
+  }
+
+  function addRecomendacao(conteudo) {
+    const row = document.createElement('div');
+    row.className = 'msg-row b';
+    row.innerHTML = `
+      <div>
+        <div class="bubble b">
+          Com base no seu histórico em <strong>${conteudo.categoria}</strong>:
+          <div class="rec-card">
+            <div class="rec-produto">${conteudo.produto}</div>
+            <div>Desconto — ${conteudo.desconto}</div>
+            <span class="cupom-badge" title="Clique para copiar"
+              onclick="copiar('${conteudo.cupom}', this)">Cupom: ${conteudo.cupom}</span>
+          </div>
+        </div>
+        <div class="msg-time">${hora()}</div>
+      </div>`;
+    appendMsg(row);
+  }
+
+  function addFeedback() {
+    const row = document.createElement('div');
+    row.className = 'msg-row b';
+    row.id = 'feedback-row';
+    row.innerHTML = `
+      <div>
+        <div class="bubble b" style="font-size:13px;">
+          Isso te ajudou? 😊
+          <div class="inline-btns">
+            <button class="inline-btn yes" onclick="responderFeedback('sim', this)">👍 Sim</button>
+            <button class="inline-btn no"  onclick="responderFeedback('não', this)">👎 Não</button>
+          </div>
+        </div>
+      </div>`;
+    appendMsg(row);
+  }
+
+  function addRetry() {
+    const row = document.createElement('div');
+    row.className = 'msg-row b';
+    row.id = 'retry-row';
+    row.innerHTML = `
+      <div>
+        <div class="bubble b" style="font-size:13px;">
+          Deseja tentar com outro número?
+          <div class="inline-btns">
+            <button class="inline-btn yes" onclick="responderRetry('sim', this)">Sim</button>
+            <button class="inline-btn no"  onclick="responderRetry('não', this)">Não</button>
+          </div>
+        </div>
+      </div>`;
+    appendMsg(row);
+  }
+
+  function copiar(cupom, el) {
+    navigator.clipboard.writeText(cupom).then(() => {
+      const orig = el.textContent;
+      el.textContent = 'Copiado!';
+      setTimeout(() => { el.textContent = orig; }, 2000);
+    });
+  }
+
+  function renderResposta(data) {
+    ['feedback-row','retry-row'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    });
+
+    if (data.tipo === 'pedido') {
+      addPedido(data.conteudo);
+    } else if (data.tipo === 'recomendacao') {
+      addRecomendacao(data.conteudo);
+    } else if (data.tipo === 'transbordo') {
+      addText(data.conteudo, 'b', 'transbordo');
+    } else {
+      addText(data.conteudo, 'b');
+    }
+
+    if (data.pedir_feedback) addFeedback();
+    if (data.pedir_retry)    addRetry();
+  }
+
+  function _enviarTexto(texto) {
+    if (!texto) return;
+    setTyping(true);
+    fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mensagem: texto, session_id: SESSION_ID, user_id: USER_ID_ATIVO })
+    })
+    .then(r => r.json())
+    .then(data => {
+      setTyping(false);
+      renderResposta(data);
+      atualizarKPIs();
+    })
+    .catch(() => {
+      setTyping(false);
+      addText('Erro de conexão. Tente novamente.', 'b');
+    });
+  }
+
+  function enviar() {
+    const input = document.getElementById('msg-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = '';
+    addText(msg, 'u');
+    _enviarTexto(msg);
+  }
+
+  function usar(texto) {
+    document.getElementById('msg-input').value = texto;
+    document.getElementById('msg-input').focus();
+  }
+
+  function responderFeedback(resposta, btn) {
+    btn.closest('.inline-btns').querySelectorAll('button').forEach(b => b.disabled = true);
+    addText(resposta, 'u');
+    _enviarTexto(resposta);
+  }
+
+  function responderRetry(resposta, btn) {
+    btn.closest('.inline-btns').querySelectorAll('button').forEach(b => b.disabled = true);
+    addText(resposta, 'u');
+    _enviarTexto(resposta);
+  }
+
+  function atualizarKPIs() {
+    fetch('/kpis').then(r => r.json()).then(d => {
+      document.getElementById('kpi-resolucao').textContent  = d.taxa_resolucao;
+      document.getElementById('kpi-transbordo').textContent = d.transbordo;
+      document.getElementById('kpi-acuracia').textContent   = d.acuracia_recomendacao;
+      document.getElementById('kpi-satisfacao').textContent = d.satisfacao;
+      const eng = document.getElementById('nlp-engine');
+      if (eng && d.nlp_engine) eng.textContent = '· ' + d.nlp_engine;
+    }).catch(() => {});
+  }
+
+  function carregarUsuarios() {
+    fetch('/usuarios').then(r => r.json()).then(lista => {
+      const sel = document.getElementById('user-selector');
+      lista.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u.id;
+        const ultimaCat = u.categorias.length ? u.categorias[u.categorias.length - 1] : 'Nenhum histórico';
+        opt.textContent = `${u.id} (${u.nome}) · [${ultimaCat}]`;
+        sel.appendChild(opt);
+      });
+    }).catch(() => {});
+  }
+
+  function definirUsuario(uid) {
+    USER_ID_ATIVO = uid || null;
+    
+    // Força a renovação da sessão para evitar conflito de estados anteriores do bot
+    SESSION_ID = 'sess_' + Math.random().toString(36).slice(2, 10);
+    
+    const indicator = document.getElementById('chat-user-indicator');
+    const el = document.getElementById('user-ativo');
+    
+    // Limpa a tela do chat para uma nova simulação limpa
+    const msgsContainer = document.getElementById('msgs');
+    msgsContainer.innerHTML = '<div class="typing-row" id="typing"><div class="typing-dots"><span></span><span></span><span></span></div></div>';
+
+    if (uid) {
+      indicator.textContent = `Usuário ativo: ${uid}`;
+      indicator.classList.remove('anonymous');
+      el.innerHTML = `Sessão vinculada a:<br><strong>${uid}</strong><br><span style="color:#555;">Sessão reiniciada.</span>`;
+      addText(`Olá! 👋 Reconheci seu acesso como **${uid}**.\n\nComo posso te ajudar hoje?`, 'b');
+    } else {
+      indicator.textContent = 'Identifique-se na barra lateral';
+      indicator.classList.add('anonymous');
+      el.textContent = 'Nenhum usuário ativo na sessão.';
+      addText('Olá! 👋 Por favor, selecione seu usuário no painel ao lado para podermos personalizar seu atendimento.', 'b');
+    }
+  }
+
+  window.onload = () => {
+    carregarUsuarios();
+    atualizarKPIs();
+    addText('Olá! 👋 Por favor, selecione um usuário no painel ao lado para iniciar a simulação com contexto.', 'b');
+  };
+</script>
+
+</body>
+</html>

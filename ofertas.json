@@ -1,0 +1,56 @@
+{
+  "games": {
+    "cupom": "GAMER15",
+    "desconto": "15%",
+    "produto_destaque": "Controle sem fio DualSense",
+    "descricao": "Aproveite 15% OFF em periféricos gamer! Use o cupom GAMER15."
+  },
+  "hardware": {
+    "cupom": "HARD10",
+    "desconto": "10%",
+    "produto_destaque": "SSD NVMe 1TB",
+    "descricao": "10% de desconto em hardware! Use o cupom HARD10."
+  },
+  "eletronicos": {
+    "cupom": "ELET20",
+    "desconto": "20%",
+    "produto_destaque": "Fone Bluetooth Premium",
+    "descricao": "20% OFF em eletrônicos! Use o cupom ELET20."
+  },
+  "moda": {
+    "cupom": "MODA12",
+    "desconto": "12%",
+    "produto_destaque": "Tênis Casual Exclusivo",
+    "descricao": "12% de desconto em moda! Use o cupom MODA12."
+  },
+  "calcados": {
+    "cupom": "CALC10",
+    "desconto": "10%",
+    "produto_destaque": "Tênis Running Pro",
+    "descricao": "10% OFF em calçados! Use o cupom CALC10."
+  },
+  "acessorios": {
+    "cupom": "ACESS8",
+    "desconto": "8%",
+    "produto_destaque": "Smartwatch Sport",
+    "descricao": "8% de desconto em acessórios! Use o cupom ACESS8."
+  },
+  "livros": {
+    "cupom": "LIVRO5",
+    "desconto": "5%",
+    "produto_destaque": "Kit Livros Best-sellers 2026",
+    "descricao": "5% OFF em livros! Use o cupom LIVRO5."
+  },
+  "papelaria": {
+    "cupom": "PAPEL10",
+    "desconto": "10%",
+    "produto_destaque": "Kit Cadernos Premium",
+    "descricao": "10% de desconto em papelaria! Use o cupom PAPEL10."
+  },
+  "jogos de tabuleiro": {
+    "cupom": "TABULE15",
+    "desconto": "15%",
+    "produto_destaque": "Jogo Catan Edição Especial",
+    "descricao": "15% OFF em jogos de tabuleiro! Use o cupom TABULE15."
+  }
+}

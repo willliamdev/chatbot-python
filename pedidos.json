@@ -1,0 +1,32 @@
+{
+  "PED001": {
+    "ID_Pedido": "PED001",
+    "Status": "Em rota de entrega",
+    "Data_Atualizacao": "2026-04-21",
+    "Localizacao": "Centro de distribuição - São Paulo"
+  },
+  "PED002": {
+    "ID_Pedido": "PED002",
+    "Status": "Pedido confirmado",
+    "Data_Atualizacao": "2026-04-22",
+    "Localizacao": "Aguardando separação"
+  },
+  "PED003": {
+    "ID_Pedido": "PED003",
+    "Status": "Entregue",
+    "Data_Atualizacao": "2026-04-20",
+    "Localizacao": "Entregue ao destinatário"
+  },
+  "PED004": {
+    "ID_Pedido": "PED004",
+    "Status": "Saiu para entrega",
+    "Data_Atualizacao": "2026-04-22",
+    "Localizacao": "Ituiutaba - MG"
+  },
+  "PED005": {
+    "ID_Pedido": "PED005",
+    "Status": "Em processamento",
+    "Data_Atualizacao": "2026-04-22",
+    "Localizacao": "Aguardando pagamento ser confirmado"
+  }
+}
